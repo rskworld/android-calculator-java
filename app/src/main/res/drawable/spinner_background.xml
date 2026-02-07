@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - Spinner Background
+
+Developer: RSK World
+Website: https://rskworld.in
+Contact: info@rskworld.com, +91 93305 39277
+Year: 2026
+
+Description: Custom background drawable for spinner components.
+Part of the Android Calculator App using Java and Android SDK.
+-->
+
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/surface_variant" />
+    <stroke android:width="1dp" android:color="@color/stroke_color" />
+    <corners android:radius="12dp" />
+</shape>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - String Resources
+
+Developer: RSK World
+Website: https://rskworld.in
+Contact: info@rskworld.com, +91 93305 39277
+Year: 2026
+
+Description: String resources for the Android Calculator App.
+Part of the Android Calculator App using Java and Android SDK.
+-->
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="developer_info">Developed by RSK World (https://rskworld.in)</string>
+    <string name="contact_info">Contact: info@rskworld.com, +91 93305 39277</string>
+    <string name="year">2026</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="theme_label">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_applied">Theme applied</string>
+    <string name="haptic_label">Haptic feedback</string>
+    <string name="decimal_places_label">Decimal places</string>
+    <string name="history_limit_label">History limit</string>
+    <string name="angle_mode_label">Scientific angle mode (default)</string>
+    <string name="angle_degrees">Degrees</string>
+    <string name="angle_radians">Radians</string>
+
+    <!-- Main -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="copied_to_clipboard">Result copied</string>
+    <string name="memory_cleared">Memory cleared</string>
+
+    <!-- Unit converter -->
+    <string name="unit_converter">Unit Converter</string>
+    <string name="scientific_calculator">Scientific Calculator</string>
+    <string name="enter_value">Enter value</string>
+    <string name="invalid_number">Please enter a valid number</string>
+
+    <!-- Graphing -->
+    <string name="graphing_calc">Graphing</string>
+    <string name="enter_function">Enter a function</string>
+
+    <!-- New Features -->
+    <string name="currency_converter">Currency Converter</string>
+    <string name="tip_calculator">Tip Calculator</string>
+    <string name="loan_calculator">Loan Calculator</string>
+    <string name="bmi_calculator">BMI Calculator</string>
+    <string name="age_calculator">Age Calculator</string>
+    <string name="percentage_calculator">Percentage Calculator</string>
+    
+    <!-- Currency Converter -->
+    <string name="from_currency">From Currency</string>
+    <string name="to_currency">To Currency</string>
+    <string name="amount">Amount</string>
+    <string name="converted_amount">Converted Amount</string>
+    <string name="exchange_rate">Exchange Rate</string>
+    
+    <!-- Tip Calculator -->
+    <string name="bill_amount">Bill Amount</string>
+    <string name="tip_percentage">Tip Percentage</string>
+    <string name="number_of_people">Number of People</string>
+    <string name="tip_amount">Tip Amount</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="per_person">Per Person</string>
+    
+    <!-- Loan Calculator -->
+    <string name="loan_amount">Loan Amount</string>
+    <string name="interest_rate">Interest Rate (%)</string>
+    <string name="loan_tenure">Loan Tenure (Months)</string>
+    <string name="emi_amount">EMI Amount</string>
+    <string name="total_interest">Total Interest</string>
+    <string name="total_payment">Total Payment</string>
+    
+    <!-- BMI Calculator -->
+    <string name="height">Height</string>
+    <string name="weight">Weight</string>
+    <string name="height_unit">Height Unit</string>
+    <string name="weight_unit">Weight Unit</string>
+    <string name="bmi_result">BMI Result</string>
+    <string name="bmi_category">Category</string>
+    <string name="underweight">Underweight</string>
+    <string name="normal_weight">Normal Weight</string>
+    <string name="overweight">Overweight</string>
+    <string name="obese">Obese</string>
+    
+    <!-- Age Calculator -->
+    <string name="birth_date">Birth Date</string>
+    <string name="current_date">Current Date</string>
+    <string name="age_result">Your Age</string>
+    <string name="years">Years</string>
+    <string name="months">Months</string>
+    <string name="days">Days</string>
+    
+    <!-- Percentage Calculator -->
+    <string name="percentage_of">Percentage Of</string>
+    <string name="percentage_value">Percentage Value</string>
+    <string name="result_value">Result</string>
+    <string name="increase_by">Increase By</string>
+    <string name="decrease_by">Decrease By</string>
+    
+    <!-- History -->
+    <string name="export_history">Export History</string>
+    <string name="search_history">Search History</string>
+    <string name="history_exported">History exported</string>
+    
+    <!-- More Units -->
+    <string name="area">Area</string>
+    <string name="speed">Speed</string>
+    <string name="energy">Energy</string>
+    <string name="pressure">Pressure</string>
+    <string name="power">Power</string>
+    <string name="time">Time</string>
+    
+    <!-- Common -->
+    <string name="calculate">Calculate</string>
+    <string name="clear">Clear</string>
+    <string name="reset">Reset</string>
+    <string name="back">Back</string>
+    <string name="select_date">Select Date</string>
+    <string name="select_category">Select Category</string>
+</resources>

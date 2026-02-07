@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android Calculator App – Demo & Project Index | RSK World</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --primary: #3b82f6;
+      --primary-dim: #2563eb;
+      --accent: #22c55e;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Consolas', 'Monaco', monospace;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+      margin-bottom: 48px;
+    }
+    header .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .logo { font-size: 1.75rem; font-weight: 700; color: var(--accent); }
+    .logo span { color: var(--text-muted); font-weight: 400; font-size: 0.9rem; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--text-muted); font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 0 64px;
+      margin-bottom: 48px;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 12px; font-weight: 700; }
+    .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 560px; margin: 0 auto 24px; }
+    .badge { display: inline-block; background: var(--surface2); color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; margin: 4px; }
+    
+    /* Sections */
+    section { margin-bottom: 56px; }
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+    section h3 { font-size: 1.15rem; margin: 24px 0 12px; color: var(--accent); }
+    section h4 { font-size: 1rem; margin: 16px 0 8px; color: var(--text); }
+    .steps { counter-reset: step; }
+    .steps li { list-style: none; padding-left: 36px; position: relative; margin-bottom: 12px; }
+    .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 50%; text-align: center; line-height: 24px; font-size: 12px; font-weight: 700; }
+    .steps ul { margin-top: 8px; margin-bottom: 16px; padding-left: 24px; }
+    code { background: var(--surface2); padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.9em; }
+    
+    /* Demo screens grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .demo-card .screen {
+      height: 420px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      padding: 16px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-card .screen::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 20px;
+      background: #0f172a;
+      border-radius: 0 0 12px 12px;
+    }
+    .demo-card .screen .status-bar {
+      height: 24px;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .demo-card .screen .app-bar {
+      background: #1e3a5f;
+      color: #93c5fd;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .demo-card .screen .content {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .demo-card .screen .content strong { color: var(--text); }
+    .demo-card .screen .display-mock {
+      background: #334155;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: right;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 12px 0;
+      color: var(--text);
+    }
+    .demo-card .screen .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .demo-card .screen .btn-mock {
+      width: 48px;
+      height: 48px;
+      background: var(--surface2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .demo-card .label {
+      padding: 16px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .demo-card .desc {
+      padding: 0 16px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    /* File tree */
+    .file-tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .file-tree ul { list-style: none; padding-left: 0; }
+    .file-tree li { padding-left: 20px; position: relative; }
+    .file-tree li::before {
+      content: '├';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+    }
+    .file-tree li:last-child::before { content: '└'; }
+    .file-tree .folder { color: var(--accent); font-weight: 600; }
+    .file-tree .file-java { color: #60a5fa; }
+    .file-tree .file-xml { color: #f472b6; }
+    .file-tree .file-kt { color: #a78bfa; }
+    .file-tree .file-gradle { color: #34d399; }
+    .file-tree .file-md { color: var(--text-muted); }
+    
+    /* Feature list */
+    .feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .feature-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      list-style: none;
+    }
+    .feature-list li strong { color: var(--accent); display: block; margin-bottom: 4px; }
+    
+    /* Table */
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface2); font-weight: 600; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(59, 130, 246, 0.08); }
+    
+    /* Code block */
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">Calculator App <span>by RSK World · 2026</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo Screens</a>
+        <a href="#files">File Index</a>
+        <a href="#details">Project Details</a>
+        <a href="#install">Installation</a>
+        <a href="https://rskworld.in" target="_blank">rskworld.in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="hero">
+      <h1>Android Calculator App</h1>
+      <p>Native Android calculator built with Java and Android SDK. Basic & scientific math, unit conversion, currency, tip, loan, BMI, age, percentage calculators, graphing, and Unity Ads integration.</p>
+      <div>
+        <span class="badge">Java 11</span>
+        <span class="badge">Android SDK</span>
+        <span class="badge">Material Design</span>
+        <span class="badge">Unity Ads</span>
+        <span class="badge">Min SDK 24</span>
+        <span class="badge">Target SDK 36</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>All Features</h2>
+      <ul class="feature-list">
+        <li><strong>Main Calculator</strong> Basic arithmetic (+, −, ×, ÷), %, decimal, memory (MC, MR, M+, M−), history, copy result.</li>
+        <li><strong>Scientific Calculator</strong> sin, cos, tan, log, ln, sqrt, power, degree/radian mode.</li>
+        <li><strong>Unit Converter</strong> Length, weight, temperature, volume, area, speed, energy, pressure, power, time.</li>
+        <li><strong>Currency Converter</strong> Convert between currencies with predefined exchange rates.</li>
+        <li><strong>Tip Calculator</strong> Bill amount, tip %, split by number of people.</li>
+        <li><strong>Loan Calculator</strong> EMI, total interest, total payment from loan amount, rate, tenure.</li>
+        <li><strong>BMI Calculator</strong> Height/weight in different units, BMI value and category.</li>
+        <li><strong>Age Calculator</strong> Age from birth date in years, months, days.</li>
+        <li><strong>Percentage Calculator</strong> Percentage of, increase by %, decrease by %.</li>
+        <li><strong>Graphing</strong> Simple graphing for math functions.</li>
+        <li><strong>Settings</strong> Theme (System/Light/Dark), haptic, decimal places, history limit, angle mode.</li>
+        <li><strong>Unity Ads</strong> Banner (multi-size fallback), Interstitial (every 5 calculations), Rewarded.</li>
+      </ul>
+    </section>
+
+    <section id="demo">
+      <h2>Demo Screens</h2>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Mockup preview of each main screen.</p>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02 · 4G · 40%</div>
+            <div class="app-bar">Calculator</div>
+            <div class="display-mock">6</div>
+            <div class="content">Scientific · Graphing · Currency · Tip · Loan · BMI · Age · %</div>
+            <div class="content">MC MR M− M+ | AC ⌫ % ÷</div>
+            <div class="btn-row">
+              <span class="btn-mock"></span><span class="btn-mock"></span><span class="btn-mock"></span><span class="btn-mock"></span>
+            </div>
+          </div>
+          <div class="label">Main Calculator</div>
+          <div class="desc">Basic math, memory, history, mode shortcuts.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Scientific Calculator</div>
+            <div class="content"><strong>sin cos tan</strong> · log ln √ x²</div>
+            <div class="content">Degree / Radian mode</div>
+            <div class="display-mock">0</div>
+          </div>
+          <div class="label">Scientific Calculator</div>
+          <div class="desc">Trig, log, power, angle mode.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Unit Converter</div>
+            <div class="content"><strong>Category:</strong> Length, Weight, Temp, Volume, Area, Speed, Energy, Pressure, Power, Time</div>
+            <div class="content">From / To units · Enter value · Convert</div>
+          </div>
+          <div class="label">Unit Converter</div>
+          <div class="desc">Multiple categories and units.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Currency Converter</div>
+            <div class="content">From / To currency · Amount · Converted amount & rate</div>
+          </div>
+          <div class="label">Currency Converter</div>
+          <div class="desc">Predefined exchange rates.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Tip Calculator</div>
+            <div class="content">Bill amount · Tip % (slider) · Number of people</div>
+            <div class="content">Tip amount · Total · Per person</div>
+          </div>
+          <div class="label">Tip Calculator</div>
+          <div class="desc">Split bill and tip.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Loan Calculator</div>
+            <div class="content">Loan amount · Interest % · Tenure (months)</div>
+            <div class="content">EMI · Total interest · Total payment</div>
+          </div>
+          <div class="label">Loan Calculator</div>
+          <div class="desc">EMI and totals.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">BMI Calculator</div>
+            <div class="content">Height (unit) · Weight (unit)</div>
+            <div class="content">BMI result · Category (Underweight / Normal / Overweight / Obese)</div>
+          </div>
+          <div class="label">BMI Calculator</div>
+          <div class="desc">Metric / imperial units.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Age Calculator</div>
+            <div class="content">Birth date · Current date</div>
+            <div class="content">Age: years, months, days</div>
+          </div>
+          <div class="label">Age Calculator</div>
+          <div class="desc">Date picker, age breakdown.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Percentage Calculator</div>
+            <div class="content">% of · Increase by % · Decrease by %</div>
+            <div class="content">Result value</div>
+          </div>
+          <div class="label">Percentage Calculator</div>
+          <div class="desc">Multiple percentage operations.</div>
+        </div>
+        <div class="demo-card">
+          <div class="screen">
+            <div class="status-bar">11:02</div>
+            <div class="app-bar">Settings</div>
+            <div class="content">Theme · Haptic · Decimal places · History limit · Angle mode (Deg/Rad)</div>
+          </div>
+          <div class="label">Settings</div>
+          <div class="desc">App preferences.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="files">
+      <h2>Project Files & Folders</h2>
+      <div class="file-tree">
+        android-calculator-java/<br>
+        <ul>
+          <li class="folder">app/
+            <ul>
+              <li>build.gradle</li>
+              <li>proguard-rules.pro</li>
+              <li class="folder">src/main/
+                <ul>
+                  <li>AndroidManifest.xml</li>
+                  <li class="folder">java/com/rskworld/calculator/
+                    <ul>
+                      <li class="file-java">MainActivity.java</li>
+                      <li class="file-java">CalculatorApp.java</li>
+                      <li class="file-java">CalculatorUtils.java</li>
+                      <li class="file-java">AppPreferences.java</li>
+                      <li class="file-java">AdManager.java</li>
+                      <li class="file-java">UnitConverterActivity.java</li>
+                      <li class="file-java">ScientificCalculatorActivity.java</li>
+                      <li class="file-java">SimpleGraphingActivity.java</li>
+                      <li class="file-java">GraphingCalculatorActivity.java</li>
+                      <li class="file-java">SettingsActivity.java</li>
+                      <li class="file-java">CurrencyConverterActivity.java</li>
+                      <li class="file-java">TipCalculatorActivity.java</li>
+                      <li class="file-java">LoanCalculatorActivity.java</li>
+                      <li class="file-java">BMICalculatorActivity.java</li>
+                      <li class="file-java">AgeCalculatorActivity.java</li>
+                      <li class="file-java">PercentageCalculatorActivity.java</li>
+                      <li class="folder">ui/theme/
+                        <ul>
+                          <li class="file-kt">Color.kt</li>
+                          <li class="file-kt">Theme.kt</li>
+                          <li class="file-kt">Type.kt</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="folder">res/
+                    <ul>
+                      <li class="folder">drawable/
+                        <ul>
+                          <li class="file-xml">edit_text_background.xml</li>
+                          <li class="file-xml">header_gradient_background.xml</li>
+                          <li class="file-xml">ic_launcher_background.xml</li>
+                          <li class="file-xml">ic_launcher_foreground.xml</li>
+                          <li class="file-xml">ic_settings_sliders.xml</li>
+                          <li class="file-xml">rounded_button_background.xml</li>
+                          <li class="file-xml">spinner_background.xml</li>
+                        </ul>
+                      </li>
+                      <li class="folder">layout/
+                        <ul>
+                          <li class="file-xml">activity_main.xml</li>
+                          <li class="file-xml">activity_unit_converter.xml</li>
+                          <li class="file-xml">activity_scientific_calculator.xml</li>
+                          <li class="file-xml">activity_simple_graphing.xml</li>
+                          <li class="file-xml">activity_graphing_calculator.xml</li>
+                          <li class="file-xml">activity_settings.xml</li>
+                          <li class="file-xml">activity_currency_converter.xml</li>
+                          <li class="file-xml">activity_tip_calculator.xml</li>
+                          <li class="file-xml">activity_loan_calculator.xml</li>
+                          <li class="file-xml">activity_bmi_calculator.xml</li>
+                          <li class="file-xml">activity_age_calculator.xml</li>
+                          <li class="file-xml">activity_percentage_calculator.xml</li>
+                        </ul>
+                      </li>
+                      <li class="folder">values/
+                        <ul>
+                          <li class="file-xml">colors.xml</li>
+                          <li class="file-xml">strings.xml</li>
+                          <li class="file-xml">themes.xml</li>
+                        </ul>
+                      </li>
+                      <li class="folder">values-night/
+                        <ul>
+                          <li class="file-xml">colors.xml</li>
+                        </ul>
+                      </li>
+                      <li class="folder">xml/
+                        <ul>
+                          <li class="file-xml">backup_rules.xml</li>
+                          <li class="file-xml">data_extraction_rules.xml</li>
+                        </ul>
+                      </li>
+                      <li class="folder">mipmap-* (launcher icons)</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li class="folder">src/androidTest/</li>
+              <li class="folder">src/test/</li>
+            </ul>
+          </li>
+          <li>build.gradle</li>
+          <li>settings.gradle</li>
+          <li>gradle.properties</li>
+          <li class="folder">gradle/
+            <ul>
+              <li>libs.versions.toml</li>
+              <li class="folder">wrapper/</li>
+            </ul>
+          </li>
+          <li>gradlew</li>
+          <li>gradlew.bat</li>
+          <li class="file-md">README.md</li>
+          <li>index.html</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Activities & Layouts</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Activity (Java)</th>
+            <th>Layout (XML)</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>MainActivity</td><td>activity_main.xml</td><td>Main calculator, memory, history, shortcuts</td></tr>
+          <tr><td>ScientificCalculatorActivity</td><td>activity_scientific_calculator.xml</td><td>Scientific functions</td></tr>
+          <tr><td>UnitConverterActivity</td><td>activity_unit_converter.xml</td><td>Unit conversion</td></tr>
+          <tr><td>SimpleGraphingActivity</td><td>activity_simple_graphing.xml</td><td>Graphing</td></tr>
+          <tr><td>SettingsActivity</td><td>activity_settings.xml</td><td>Theme, haptic, decimals, history, angle</td></tr>
+          <tr><td>CurrencyConverterActivity</td><td>activity_currency_converter.xml</td><td>Currency conversion</td></tr>
+          <tr><td>TipCalculatorActivity</td><td>activity_tip_calculator.xml</td><td>Tip & split</td></tr>
+          <tr><td>LoanCalculatorActivity</td><td>activity_loan_calculator.xml</td><td>EMI calculator</td></tr>
+          <tr><td>BMICalculatorActivity</td><td>activity_bmi_calculator.xml</td><td>BMI calculator</td></tr>
+          <tr><td>AgeCalculatorActivity</td><td>activity_age_calculator.xml</td><td>Age from birth date</td></tr>
+          <tr><td>PercentageCalculatorActivity</td><td>activity_percentage_calculator.xml</td><td>Percentage operations</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="details">
+      <h2>Project Details</h2>
+      <h3>Overview</h3>
+      <p>This is a single-module Android application. The app uses an <code>Application</code> class (<code>CalculatorApp</code>) for theme and Unity Ads initialization. All calculator screens are separate <code>Activity</code>s with XML layouts. Shared logic lives in <code>CalculatorUtils</code> and <code>AppPreferences</code>.</p>
+      
+      <h3>Package & identity</h3>
+      <table>
+        <tr><th>Package name</th><td><code>com.rskworld.calculator</code></td></tr>
+        <tr><th>Application ID</th><td><code>com.rskworld.calculator</code></td></tr>
+        <tr><th>Version</th><td>1.0 (versionCode 1)</td></tr>
+        <tr><th>Developer</th><td>RSK World · <a href="https://rskworld.in" target="_blank">rskworld.in</a></td></tr>
+      </table>
+      
+      <h3>SDK & build</h3>
+      <table>
+        <tr><th>compileSdk</th><td>36</td></tr>
+        <tr><th>minSdk</th><td>24 (Android 7.0 Nougat)</td></tr>
+        <tr><th>targetSdk</th><td>36</td></tr>
+        <tr><th>Java</th><td>11 (source & target)</td></tr>
+        <tr><th>Build system</th><td>Gradle (AGP 9.0.0)</td></tr>
+      </table>
+      
+      <h3>Dependencies</h3>
+      <table>
+        <tr><th>Library</th><th>Version / note</th></tr>
+        <tr><td>androidx.core:core-ktx</td><td>1.17.0</td></tr>
+        <tr><td>androidx.lifecycle:lifecycle-runtime-ktx</td><td>2.10.0</td></tr>
+        <tr><td>androidx.appcompat:appcompat</td><td>1.7.1</td></tr>
+        <tr><td>com.google.android.material:material</td><td>1.13.0</td></tr>
+        <tr><td>androidx.constraintlayout:constraintlayout</td><td>2.2.1</td></tr>
+        <tr><td>com.unity3d.ads:unity-ads</td><td>4.12.1</td></tr>
+      </table>
+      
+      <h3>Permissions</h3>
+      <p><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code> (for Unity Ads).</p>
+      
+      <h3>Architecture</h3>
+      <p><strong>Activities:</strong> One activity per screen (Main, Scientific, Unit Converter, Currency, Tip, Loan, BMI, Age, Percentage, Graphing, Settings). <strong>Utils:</strong> <code>CalculatorUtils</code> for math and unit conversion; <code>AppPreferences</code> for theme, haptic, decimal places, history limit, angle mode. <strong>Ads:</strong> <code>AdManager</code> handles Unity Ads (banner with size fallback, interstitial, rewarded).</p>
+    </section>
+
+    <section id="install">
+      <h2>Installation (in detail)</h2>
+      
+      <h3>1. Prerequisites</h3>
+      <ul>
+        <li><strong>Android Studio</strong> — Arctic Fox (2020.3.1) or newer; recommended: latest stable (e.g. Ladybug / Jellyfish). <a href="https://developer.android.com/studio" target="_blank">Download</a>.</li>
+        <li><strong>JDK</strong> — JDK 11 or higher. Android Studio usually bundles a compatible JDK (e.g. JDK 17).</li>
+        <li><strong>Android SDK</strong> — API level 24 or higher. API 36 recommended for compile/target. Install via Android Studio → SDK Manager.</li>
+        <li><strong>Device or emulator</strong> — Physical device with USB debugging, or an AVD with API 24+ (e.g. API 34 or 36).</li>
+      </ul>
+      
+      <h3>2. Get the project</h3>
+      <ol class="steps">
+        <li>Download or clone the project so the root folder is <code>android-calculator-java</code> (the folder that contains <code>app</code>, <code>build.gradle</code>, <code>settings.gradle</code>, <code>gradlew</code>).</li>
+        <li>Do not open an inner folder (e.g. avoid opening a second <code>android-calculator-java</code> inside the first). Open the root that contains <code>app/</code> and <code>gradlew</code>.</li>
+      </ol>
+      
+      <h3>3. Open in Android Studio</h3>
+      <ol class="steps">
+        <li>Launch <strong>Android Studio</strong>.</li>
+        <li>Choose <strong>File → Open</strong> (or “Open an existing project”).</li>
+        <li>Select the <strong>android-calculator-java</strong> folder (project root) and click <strong>OK</strong>.</li>
+        <li>Wait for <strong>Gradle Sync</strong> to finish (first time may download dependencies and SDK components). If prompted, accept the Gradle JDK suggested by Android Studio.</li>
+        <li>If sync fails: ensure you have <strong>Android SDK</strong> and <strong>Android SDK Build-Tools</strong> installed (SDK Manager → SDK Platforms: e.g. “Android 14.0 (API 34)” or higher; SDK Tools: Android SDK Build-Tools).</li>
+      </ol>
+      
+      <h3>4. SDK Manager (if needed)</h3>
+      <ol class="steps">
+        <li>Go to <strong>File → Settings</strong> (Windows/Linux) or <strong>Android Studio → Preferences</strong> (macOS).</li>
+        <li>Open <strong>Languages & Frameworks → Android SDK</strong>.</li>
+        <li>Under <strong>SDK Platforms</strong>, install at least one platform with API 24 or higher (e.g. “Android 14.0 (API 34)” or “Android 15 (API 35)”).</li>
+        <li>Under <strong>SDK Tools</strong>, ensure <strong>Android SDK Build-Tools</strong>, <strong>Android SDK Platform-Tools</strong>, and <strong>Android Emulator</strong> are installed.</li>
+        <li>Click <strong>Apply</strong> / <strong>OK</strong> and wait for installation to finish.</li>
+      </ol>
+      
+      <h3>5. Run on device or emulator</h3>
+      <ol class="steps">
+        <li><strong>Physical device:</strong> Enable Developer options and USB debugging on the phone. Connect via USB. Allow USB debugging when prompted. The device should appear in the device dropdown.</li>
+        <li><strong>Emulator:</strong> Tools → Device Manager → Create Device → pick a phone (e.g. Pixel 6) → select a system image with API 24+ (download if needed) → Finish. Start the AVD.</li>
+        <li>In Android Studio, select the device from the dropdown next to the Run button.</li>
+        <li>Click the green <strong>Run</strong> button (or <strong>Shift+F10</strong>) to build and install the app and launch it.</li>
+      </ol>
+      
+      <h3>6. Build from command line</h3>
+      <p>From the project root (where <code>gradlew</code> or <code>gradlew.bat</code> is):</p>
+      <pre># Build debug APK (output: app/build/outputs/apk/debug/app-debug.apk)
+./gradlew assembleDebug          # macOS / Linux
+gradlew.bat assembleDebug        # Windows
+
+# Install debug build on connected device/emulator
+./gradlew installDebug           # macOS / Linux
+gradlew.bat installDebug         # Windows
+
+# Build release APK (unsigned; for signing configure signingConfigs in build.gradle)
+./gradlew assembleRelease
+gradlew.bat assembleRelease</pre>
+      
+      <h3>7. Clean build</h3>
+      <pre>./gradlew clean assembleDebug
+gradlew.bat clean assembleDebug</pre>
+      
+      <h3>8. Troubleshooting</h3>
+      <ul>
+        <li><strong>Gradle sync failed:</strong> Check internet connection; use a compatible JDK (11+); ensure Android SDK path is set in SDK Manager.</li>
+        <li><strong>SDK not found:</strong> In SDK Manager, install “Android SDK Platform” for API 24 or higher and Android SDK Build-Tools.</li>
+        <li><strong>Device not listed:</strong> Install USB drivers (Windows); confirm USB debugging is on; try another cable/port; for emulator, ensure AVD is started.</li>
+        <li><strong>App crashes on launch:</strong> Check Logcat for stack traces; ensure minSdk of the device/emulator is 24 or higher.</li>
+        <li><strong>Unity Ads “no fill” or not showing:</strong> Normal if the app is not published in Unity Ads dashboard. For testing, set <code>TEST_MODE = true</code> in <code>CalculatorApp.java</code>.</li>
+      </ul>
+    </section>
+
+    <section id="run">
+      <h2>Quick run & build</h2>
+      <p>Prerequisites: Android Studio (Arctic Fox+), JDK 11+, Android SDK API 24+.</p>
+      <pre># Build debug APK
+./gradlew assembleDebug
+
+# Install on device/emulator
+./gradlew installDebug
+
+# Windows
+gradlew.bat assembleDebug
+gradlew.bat installDebug</pre>
+      <p>In Android Studio: <strong>File → Open</strong> → select <code>android-calculator-java</code> → Sync Gradle → choose device → <strong>Run</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Tech stack</h2>
+      <p><strong>Language:</strong> Java 11 · <strong>UI:</strong> XML layouts, Material Design 3 · <strong>Build:</strong> Gradle (AGP 9.0.0) · <strong>Ads:</strong> Unity Ads 4.12.1 (Banner, Interstitial, Rewarded) · <strong>Min SDK:</strong> 24 · <strong>Target SDK:</strong> 36 · <strong>Package:</strong> com.rskworld.calculator</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Android Calculator App</strong> · Developer: <a href="https://rskworld.in" target="_blank">RSK World</a> · Contact: info@rskworld.com · +91 93305 39277 · 2026</p>
+    <p>This page is the project demo index. Open <code>index.html</code> in a browser to view.</p>
+  </footer>
+</body>
+</html>

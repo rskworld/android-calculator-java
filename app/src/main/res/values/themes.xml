@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - Premium Theme Resources
+
+Developer: RSK World
+Website: https://rskworld.in
+Contact: info@rskworld.com, +91 93305 39277
+Year: 2026
+
+Description: Premium theme configuration for enhanced UI/UX with dark theme.
+Part of the Android Calculator App using Java and Android SDK.
+-->
+<resources>
+
+    <style name="Theme.Calculator" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/accent_color</item>
+        <item name="colorOnPrimary">@color/primary_color</item>
+        <item name="colorPrimaryContainer">@color/surface_color</item>
+        <item name="colorOnPrimaryContainer">@color/primary_text_color</item>
+        
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/accent_bright</item>
+        <item name="colorOnSecondary">@color/primary_color</item>
+        <item name="colorSecondaryContainer">@color/surface_variant</item>
+        <item name="colorOnSecondaryContainer">@color/primary_text_color</item>
+        
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/primary_dark_color</item>
+        <item name="android:navigationBarColor">@color/primary_dark_color</item>
+        
+        <!-- Window background -->
+        <item name="android:windowBackground">@color/background_color</item>
+        <item name="android:colorBackground">@color/background_color</item>
+        <item name="colorOnBackground">@color/primary_text_color</item>
+        
+        <!-- Surface colors -->
+        <item name="colorSurface">@color/surface_color</item>
+        <item name="colorOnSurface">@color/primary_text_color</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/secondary_text_color</item>
+        
+        <!-- Button styles -->
+        <item name="android:buttonStyle">@style/Widget.Calculator.Button</item>
+        <item name="materialButtonStyle">@style/Widget.Calculator.Button</item>
+        
+        <!-- Text appearance -->
+        <item name="android:textColorPrimary">@color/primary_text_color</item>
+        <item name="android:textColorSecondary">@color/secondary_text_color</item>
+        
+        <!-- Enable edge-to-edge display -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:fitsSystemWindows">false</item>
+    </style>
+
+    <!-- Custom button style for Neon Prime look. -->
+    <style name="Widget.Calculator.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary_text_color</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="rippleColor">#40FFFFFF</item>
+    </style>
+
+    <!-- Custom outlined button style. -->
+    <style name="Widget.Calculator.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="strokeColor">@color/accent_color</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+
+    <!-- Memory row buttons (smaller). -->
+    <style name="Widget.Calculator.Button.Memory" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@color/surface_variant</item>
+    </style>
+
+    <!-- Scientific / Graphing mode pills. -->
+    <style name="Widget.Calculator.Button.Mode" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">22dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="strokeColor">@color/accent_color</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/accent_color</item>
+    </style>
+
+</resources>

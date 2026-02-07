@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - Android Manifest
+
+Developer: RSK World
+Website: https://rskworld.in
+Contact: info@rskworld.com, +91 93305 39277
+Year: 2026
+
+Description: Android manifest for the Calculator App using Java and Android SDK.
+Features basic arithmetic operations, unit conversions, and material design.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Required for Unity Ads -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".CalculatorApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Calculator">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Calculator">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <activity
+            android:name=".UnitConverterActivity"
+            android:exported="false"
+            android:label="@string/unit_converter"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".ScientificCalculatorActivity"
+            android:exported="false"
+            android:label="@string/scientific_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".SimpleGraphingActivity"
+            android:exported="false"
+            android:label="@string/graphing_calc"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".CurrencyConverterActivity"
+            android:exported="false"
+            android:label="@string/currency_converter"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".TipCalculatorActivity"
+            android:exported="false"
+            android:label="@string/tip_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".LoanCalculatorActivity"
+            android:exported="false"
+            android:label="@string/loan_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".BMICalculatorActivity"
+            android:exported="false"
+            android:label="@string/bmi_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".AgeCalculatorActivity"
+            android:exported="false"
+            android:label="@string/age_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <activity
+            android:name=".PercentageCalculatorActivity"
+            android:exported="false"
+            android:label="@string/percentage_calculator"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        
+        <!-- Deprecated Graphing Calculator - redirects to SimpleGraphingActivity
+        <activity
+            android:name=".GraphingCalculatorActivity"
+            android:exported="false"
+            android:label="Graphing Calculator (Deprecated)"
+            android:theme="@style/Theme.Calculator"
+            android:parentActivityName=".MainActivity" />
+        -->
+    </application>
+
+</manifest>

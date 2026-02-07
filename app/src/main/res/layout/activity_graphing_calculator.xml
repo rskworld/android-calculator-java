@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - Graphing Calculator Layout
+
+Developer: RSK World
+Website: https://rskworld.in
+Contact: info@rskworld.com, +91 93305 39277
+Year: 2026
+
+Description: Premium graphing calculator interface with function plotting.
+Part of the Android Calculator App using Java and Android SDK.
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_color">
+
+    <!-- Premium Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:background="@drawable/header_gradient_background"
+        android:elevation="8dp">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="←"
+            android:textSize="16sp"
+            android:textColor="@color/primary_text_color"
+            android:background="@drawable/rounded_button_background"
+            android:paddingHorizontal="16dp"
+            android:layout_marginEnd="16dp"
+            android:stateListAnimator="@null" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Graphing Calculator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_text_color"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0" />
+
+    </LinearLayout>
+
+    <!-- Function Input Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/display_background">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter function f(x):"
+            android:textSize="16sp"
+            android:textColor="@color/primary_text_color"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/functionInput"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:hint="e.g., x^2, sin(x), log(x)"
+                android:textColor="@color/primary_text_color"
+                android:textColorHint="@color/expression_text_color"
+                android:background="@drawable/edit_text_background"
+                android:padding="12dp"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="sans-serif" />
+
+            <Button
+                android:id="@+id/btnPlot"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Plot"
+                android:textSize="14sp"
+                android:textColor="@color/primary_text_color"
+                android:background="@drawable/rounded_button_background"
+                android:paddingHorizontal="20dp"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/infoTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="X: [-10.0, 10.0]  Y: [-10.0, 10.0]"
+            android:textSize="14sp"
+            android:textColor="@color/secondary_text_color"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+    <!-- Chart Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/card_background_color" />
+
+    </LinearLayout>
+
+    <!-- Control Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@color/button_panel_color">
+
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Clear"
+            android:textSize="14sp"
+            android:textColor="@color/primary_text_color"
+            android:background="@drawable/rounded_button_background"
+            android:layout_marginEnd="8dp"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnZoomIn"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Zoom In"
+            android:textSize="14sp"
+            android:textColor="@color/primary_text_color"
+            android:background="@drawable/rounded_button_background"
+            android:layout_marginEnd="8dp"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnZoomOut"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Zoom Out"
+            android:textSize="14sp"
+            android:textColor="@color/primary_text_color"
+            android:background="@drawable/rounded_button_background"
+            android:layout_marginEnd="8dp"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Reset"
+            android:textSize="14sp"
+            android:textColor="@color/primary_text_color"
+            android:background="@drawable/rounded_button_background"
+            android:stateListAnimator="@null" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Android Calculator App - Clear Visible UI Layout
+Developer: RSK World
+Year: 2026
+Description: Complete UI redesign ensuring all numbers and text are clearly visible.
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@color/background_color">
+
+    <!-- Compact Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp"
+        android:background="@color/primary_dark_color"
+        android:gravity="center_vertical"
+        android:minHeight="48dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Calculator"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/accent_bright" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_settings_sliders"
+            android:contentDescription="@string/settings_title"
+            app:tint="@color/accent_bright"
+            android:padding="8dp"
+            android:layout_marginEnd="4dp" />
+
+        <ImageButton
+            android:id="@+id/btnHistory"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_recent_history"
+            android:contentDescription="@string/history_title"
+            app:tint="@color/accent_bright"
+            android:padding="8dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnConverter"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="70dp"
+            android:text="Units"
+            style="@style/Widget.Calculator.Button.Outlined"
+            android:textSize="12sp"
+            android:paddingHorizontal="12dp" />
+    </LinearLayout>
+
+    <!-- Display Area - Fixed compact size -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        android:background="@color/display_background"
+        android:minHeight="130dp"
+        android:maxHeight="150dp">
+
+        <!-- Expression Display -->
+        <TextView
+            android:id="@+id/expressionTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="15sp"
+            android:textColor="@color/expression_text_color"
+            android:gravity="end"
+            android:layout_marginBottom="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:minHeight="18dp"
+            android:visibility="visible" />
+
+        <!-- Main Display -->
+        <TextView
+            android:id="@+id/displayTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textSize="44sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_text_color"
+            android:gravity="end"
+            android:maxLines="1"
+            android:ellipsize="start"
+            android:scrollHorizontally="true"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:longClickable="true"
+            android:minHeight="65dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:visibility="visible" />
+
+    </LinearLayout>
+
+    <!-- Feature Menu -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/button_panel_color"
+        android:paddingVertical="6dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScientific"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Scientific"
+                android:layout_marginEnd="6dp"
+                android:minWidth="90dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGraphing"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Graphing"
+                android:layout_marginEnd="6dp"
+                android:minWidth="90dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCurrency"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Currency"
+                android:layout_marginEnd="6dp"
+                android:minWidth="90dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTip"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Tip"
+                android:layout_marginEnd="6dp"
+                android:minWidth="70dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLoan"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Loan"
+                android:layout_marginEnd="6dp"
+                android:minWidth="70dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBMI"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="BMI"
+                android:layout_marginEnd="6dp"
+                android:minWidth="70dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAge"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Age"
+                android:layout_marginEnd="6dp"
+                android:minWidth="70dp"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPercentage"
+                style="@style/Widget.Calculator.Button.Mode"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="%"
+                android:minWidth="70dp"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Calculator Buttons Grid -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:paddingBottom="12dp"
+        android:background="@color/button_panel_color"
+        android:visibility="visible">
+
+        <!-- Memory Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMC"
+                style="@style/Widget.Calculator.Button.Memory"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="MC"
+                android:textSize="12sp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMR"
+                style="@style/Widget.Calculator.Button.Memory"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="MR"
+                android:textSize="12sp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMMinus"
+                style="@style/Widget.Calculator.Button.Memory"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="M−"
+                android:textSize="12sp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMPlus"
+                style="@style/Widget.Calculator.Button.Memory"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="M+"
+                android:textSize="12sp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Row 1: AC, DEL, %, ÷ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="AC"
+                android:textSize="18sp"
+                android:textColor="@color/clear_button_text"
+                app:backgroundTint="@color/clear_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="⌫"
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPercent"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="%"
+                android:textSize="18sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDivide"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="÷"
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Row 2: 7, 8, 9, × -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn7"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="7"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn8"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="8"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn9"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="9"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMultiply"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="×"
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Row 3: 4, 5, 6, - -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn4"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="4"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn5"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="5"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn6"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="6"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubtract"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="−"
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn1"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="1"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn2"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="2"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn3"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="3"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdd"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="+"
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/accent_color"
+                app:cornerRadius="12dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Row 5: +/-, 0, ., = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlusMinus"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="+/-"
+                android:textSize="18sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn0"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="0"
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDecimal"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="."
+                android:textSize="20sp"
+                android:textColor="@color/primary_text_color"
+                app:backgroundTint="@color/number_button_bg"
+                app:cornerRadius="12dp"
+                android:layout_marginEnd="6dp"
+                android:visibility="visible" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEquals"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:text="="
+                android:textSize="20sp"
+                android:textColor="@color/operator_text_color"
+                app:backgroundTint="@color/equals_button_bg"
+                app:cornerRadius="12dp"
+                android:visibility="visible" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Banner Ad Container at Bottom -->
+    <FrameLayout
+        android:id="@+id/bannerAdContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:visibility="gone" />
+
+</LinearLayout>
